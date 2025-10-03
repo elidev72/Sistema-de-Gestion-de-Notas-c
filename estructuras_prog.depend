@@ -1,0 +1,37 @@
+# depslib dependency file v1.0
+1759514332 source:/home/elidev/Escritorio/estructuras_prog/main.c
+	<stdio.h>
+	"materia.h"
+	"alumno.h"
+	"resumen.h"
+	"consts.h"
+
+1759514134 source:/home/elidev/Escritorio/estructuras_prog/alumno.c
+	"alumno.h"
+	<stdio.h>
+
+1759514131 /home/elidev/Escritorio/estructuras_prog/alumno.h
+
+1759513683 /home/elidev/Escritorio/estructuras_prog/consts.h
+	<stdbool.h>
+
+1759513617 source:/home/elidev/Escritorio/estructuras_prog/materia.c
+	"materia.h"
+	<string.h>
+	<stdio.h>
+	<stdlib.h>
+
+1759514157 /home/elidev/Escritorio/estructuras_prog/materia.h
+	"consts.h"
+	"alumno.h"
+
+1759513758 source:/home/elidev/Escritorio/estructuras_prog/resumen.c
+	"resumen.h"
+	<stdio.h>
+	<string.h>
+	<stdlib.h>
+	"consts.h"
+
+1759513758 /home/elidev/Escritorio/estructuras_prog/resumen.h
+	"materia.h"
+
