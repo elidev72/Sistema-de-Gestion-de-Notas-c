@@ -4,7 +4,7 @@
 #include "resumen.h"
 #include "consts.h"
 
-void mostrarMenu();
+int mostrarMenu(Materia materias[], int cantidad_materias_actual);
 
 int main() {
     Materia materias[MAX_MATERIAS_TOTAL];
@@ -50,47 +50,13 @@ int main() {
 
     int opcion;
     do {
-        mostrarMenu();
-        if (scanf("%d", &opcion) != 1) {
-            while (getchar() != '\n');
-            opcion = 0;
-        }
-
-        switch (opcion) {
-            case 1:
-                printf("\n==================================================\n");
-                printf("--- Listado y Ordenamiento por Legajo ---\n");
-                for (int i = 0; i < cantidad_materias_actual; i++) {
-                    printf("\n[Antes de ordenar %s]:\n", materias[i].nombre_materia);
-                    mostrarMateria(&materias[i]);
-
-                    ordenarAlumnosPorLegajo(&materias[i]);
-
-                    printf("\n[DESPUES de ordenar %s - Ordenado por Legajo Ascendente]:\n", materias[i].nombre_materia);
-                    mostrarMateria(&materias[i]);
-                }
-                break;
-
-            case 2:
-                printf("\n\n==================================================\n");
-                printf("\n\n*** GENERANDO MATRIZ DE RESUMEN (%d Materias) ***\n", cantidad_materias_actual);
-                mostrarMatrizResumen(materias, cantidad_materias_actual);
-                break;
-
-            case 3:
-                printf("\nSaliendo del programa. ¡Hasta luego!\n");
-                break;
-
-            default:
-                printf("\nOpcion invalida. Por favor, ingrese 1, 2 o 3.\n");
-                break;
-        }
+        opcion = mostrarMenu(materias, cantidad_materias_actual);
     } while (opcion != 3);
 
     return 0;
 }
 
-void mostrarMenu() {
+int mostrarMenu(Materia materias[], int cantidad_materias_actual) {
     printf("\n=========================================\n");
     printf("        MENU PRINCIPAL DE GESTION\n");
     printf("=========================================\n");
@@ -99,5 +65,44 @@ void mostrarMenu() {
     printf("3. Salir del Programa\n");
     printf("-----------------------------------------\n");
     printf("Seleccione una opcion: ");
+
+    int opcion;;
+
+    if (scanf("%d", &opcion) != 1) {
+        while (getchar() != '\n');
+        opcion = 0;
+    }
+
+    switch (opcion) {
+        case 1:
+            printf("\n==================================================\n");
+            printf("--- Listado y Ordenamiento por Legajo ---\n");
+            for (int i = 0; i < cantidad_materias_actual; i++) {
+                printf("\n[Antes de ordenar %s]:\n", materias[i].nombre_materia);
+                mostrarMateria(&materias[i]);
+
+                ordenarAlumnosPorLegajo(&materias[i]);
+
+                printf("\n[DESPUES de ordenar %s - Ordenado por Legajo Ascendente]:\n", materias[i].nombre_materia);
+                mostrarMateria(&materias[i]);
+            }
+            break;
+
+        case 2:
+            printf("\n\n==================================================\n");
+            printf("\n\n*** GENERANDO MATRIZ DE RESUMEN (%d Materias) ***\n", cantidad_materias_actual);
+            mostrarMatrizResumen(materias, cantidad_materias_actual);
+            break;
+
+        case 3:
+            printf("\nSaliendo del programa. ¡Hasta luego!\n");
+            break;
+
+        default:
+            printf("\nOpcion invalida. Por favor, ingrese 1, 2 o 3.\n");
+            break;
+    }
+
+    return opcion;
 }
 

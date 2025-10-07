@@ -1,5 +1,5 @@
 # depslib dependency file v1.0
-1759514332 source:/home/elidev/Escritorio/estructuras_prog/main.c
+1759860357 source:/home/elidev/Escritorio/estructuras_prog/main.c
 	<stdio.h>
 	"materia.h"
 	"alumno.h"
@@ -12,7 +12,7 @@
 
 1759514131 /home/elidev/Escritorio/estructuras_prog/alumno.h
 
-1759513683 /home/elidev/Escritorio/estructuras_prog/consts.h
+1759860467 /home/elidev/Escritorio/estructuras_prog/consts.h
 	<stdbool.h>
 
 1759513617 source:/home/elidev/Escritorio/estructuras_prog/materia.c

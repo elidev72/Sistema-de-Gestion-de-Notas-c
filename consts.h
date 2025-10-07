@@ -8,7 +8,7 @@
 // --- Constantes (Límites Fijos) ---
 #define CADENAS 50
 #define MAX_ALUMNOS 10
-#define MAX_MATERIAS_TOTAL 3
+#define MAX_MATERIAS_TOTAL 5
 #define NO_CURSADA -1.0f
 
 #endif // CONSTS_H_INCLUDED
