@@ -66,9 +66,11 @@ int mostrarMenu(Materia materias[], int cantidad_materias_actual) {
     printf("-----------------------------------------\n");
     printf("Seleccione una opcion: ");
 
-    int opcion;;
+    int opcion;
 
-    if (scanf("%d", &opcion) != 1) {
+    // Esto lo que asegura es que se ingrese un valor numerico, si se ingresa una letra o una cadena lo toma como si se ingresara un 0
+    // De esta forma se evita que se rompa el programa.
+    if (scanf("%d", &opcion) != true) {
         while (getchar() != '\n');
         opcion = 0;
     }
